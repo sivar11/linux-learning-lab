@@ -1,17 +1,29 @@
 # Linux Learning Lab
 
-A beginner-friendly Linux command-line training environment focused on practical command options.
+واجهة ويب عربية احترافية ومختبر طرفية افتراضي آمن لتعلم أوامر Linux واختياراتها العملية.
 
-## Run locally
+## التشغيل
 
-Open `index.html` in a modern browser. No build step, dependencies, or server are required.
+لا يحتاج المشروع إلى تثبيت حزم أو إعداد خادم:
 
-## What’s included
+1. حمّل المستودع.
+2. افتح `index.html` مباشرة في المتصفح.
 
-- 38 command lessons, organized by topic, with a focused set of five documented options per command.
-- Basic syntax, option descriptions, example commands, expected effects, option combinations, and independent practice challenges.
-- A browser-based virtual terminal with sample files, a searchable curriculum, command history, and filesystem reset.
-- Safe simulated process, service, and networking lessons. The application never executes host shell commands or makes network requests.
-- Unsupported options are rejected by the simulator.
+أو شغّل خادمًا بسيطًا للاستعراض:
 
-The practice environment is intentionally educational and local-only; it is not a full Linux implementation. See each lesson for command-specific limitations and simulated output.
+```bash
+python3 -m http.server 8080
+```
+
+ثم افتح `http://localhost:8080`.
+
+## الواجهة
+
+- تصميم عربي RTL متجاوب على سطح المكتب والجوال.
+- قائمة منظمة حسب أقسام أوامر Linux.
+- خمس خيارات عملية لكل درس مع مثال وتشغيل مباشر.
+- طرفية افتراضية ترفض الخيارات غير المدعومة.
+- ملفات افتراضية للتمرن، تاريخ للأوامر، وإعادة تعيين آمنة.
+- وضع فاتح/داكن، تكبير الطرفية، نسخ الناتج، وتتبع تقدم محلي.
+
+جميع عمليات الشبكة والخدمات والعمليات محاكاة ولا تؤثر على الجهاز المضيف.

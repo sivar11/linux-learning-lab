@@ -1,23 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2b">
-  <title>Linux Learning Lab — Command Options</title>
+  <meta name="theme-color" content="#0b1220">
+  <title>Linux Learning Lab — مختبر أوامر Linux</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#">Linux<span>Lab</span></a><div class="topnote">A safe, interactive Linux command-line classroom</div><button id="themeBtn" class="quiet" aria-label="Toggle color theme">◐</button></header>
-  <div class="layout">
-    <aside class="sidebar"><div class="side-head">CURRICULUM <span id="lessonCount"></span></div><label class="search"><span>⌕</span><input id="search" placeholder="Find a command…" autocomplete="off"></label><nav id="commandNav" aria-label="Command lessons"></nav><div class="sidebar-foot">All practice runs in a virtual filesystem. No host commands or network requests are executed.</div></aside>
-    <main>
-      <section class="welcome" id="welcome"><div class="eyebrow">LINUX COMMAND LINE · BEGINNER TO INTERMEDIATE</div><h1>Learn the options<br><em>you’ll actually use.</em></h1><p>Explore practical, focused lessons for everyday Linux commands. Each lesson covers five useful options, combinations, expected output, and a hands-on challenge.</p><button id="startBtn" class="primary">Start learning <span>→</span></button><div class="stats"><div><b id="statCommands">0</b><span>command lessons</span></div><div><b>5</b><span>focused options per lesson</span></div><div><b>100%</b><span>safe simulated terminal</span></div></div></section>
-      <section class="lesson hidden" id="lesson"></section>
-      <section class="terminal-wrap"><div class="term-heading"><div><span class="live-dot"></span><b>Practice terminal</b><small>virtual environment</small></div><button id="resetBtn" class="quiet">Reset filesystem</button></div><div id="terminal" class="terminal" role="log" aria-live="polite"><div class="term-banner">Welcome to Linux Learning Lab. Try <code>help</code> or run the current lesson’s examples.</div></div><form id="termForm" class="term-input"><span class="prompt">student@linuxlab:<span id="cwd">~</span>$</span><input id="terminalInput" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="Type a command and press Enter"><button aria-label="Run command">↵</button></form><div class="term-hint">Tip: use ↑ / ↓ for command history. Commands operate on sample files only.</div></section>
-      <footer>Built for learning. Destructive and network-related commands are safely simulated.</footer>
-    </main>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#" aria-label="Linux Learning Lab"><span class="brand-mark">$</span><span><b>Linux</b> Learning Lab</span></a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">×</button>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">SL</div>
+        <div><strong>مسار الطرفية</strong><span id="profileLevel">المستوى 1 · مبتدئ</span></div>
+        <span class="status-dot" title="متصل"></span>
+      </div>
+
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+        <input id="search" type="search" placeholder="ابحث عن أمر..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+
+      <nav id="commandNav" class="command-nav" aria-label="دروس الأوامر"></nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-copy"><span>تقدم المسار</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+          <div class="breadcrumb"><span>المختبر</span><b>/</b><strong id="breadcrumbCommand">مرحبًا بك</strong></div>
+        </div>
+        <div class="top-actions">
+          <button class="top-btn" id="themeBtn" aria-label="تغيير المظهر"><span id="themeIcon">◐</span><span class="desktop-label">المظهر</span></button>
+          <button class="top-btn reset-top" id="resetBtn"><span>↻</span><span class="desktop-label">إعادة التعيين</span></button>
+          <button class="run-btn" id="runFirstBtn"><span>تشغيل المثال</span><b>▶</b></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section id="welcome" class="welcome-view">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">مختبر سطر أوامر Linux</span>
+              <h1>تعلم Linux<br><em>من داخل الطرفية.</em></h1>
+              <p>دروس عملية قصيرة، خيارات موثوقة، وبيئة افتراضية آمنة تتيح لك تجربة الأوامر دون المساس بجهازك.</p>
+              <div class="hero-actions">
+                <button class="primary-btn" id="startBtn">ابدأ بالدرس الأول <span>←</span></button>
+                <button class="secondary-btn" id="showHelpBtn">عرض الأوامر المتاحة</button>
+              </div>
+            </div>
+            <div class="hero-preview" aria-label="معاينة الطرفية">
+              <div class="preview-toolbar"><span></span><span></span><span></span><b>student@linuxlab: ~</b></div>
+              <div class="preview-body">
+                <p><span>student@linuxlab:~$</span> ls -lh</p>
+                <div class="preview-output"><b>-rw-r--r--</b> 1.2K notes.txt<br><b>drwxr-xr-x</b> projects/</div>
+                <p><span>student@linuxlab:~$</span> <i></i></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article><span class="metric-icon blue">⌘</span><div><strong id="statCommands">38</strong><small>درسًا للأوامر</small></div></article>
+            <article><span class="metric-icon purple">≡</span><div><strong>5</strong><small>خيارات لكل درس</small></div></article>
+            <article><span class="metric-icon green">✓</span><div><strong>آمنة</strong><small>محاكاة محلية بالكامل</small></div></article>
+          </div>
+
+          <div class="welcome-sections">
+            <section>
+              <div class="section-heading"><div><span>ابدأ التعلم</span><h2>مسارات مقترحة</h2></div></div>
+              <div id="quickPaths" class="quick-paths"></div>
+            </section>
+            <aside class="tip-card">
+              <span class="tip-icon">💡</span>
+              <div><b>نصيحة اليوم</b><p>جرّب الخيار وحده، ثم ادمجه مع خيار آخر ولاحظ كيف يتغير الناتج.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="lesson" class="lesson-view hidden" aria-live="polite"></section>
+
+        <section class="terminal-panel" id="terminalPanel">
+          <header class="terminal-header">
+            <div class="terminal-title"><span class="live-dot"></span><div><strong>الطرفية التفاعلية</strong><small>virtual workspace</small></div></div>
+            <div class="terminal-tools">
+              <span class="cwd-badge"><b>المسار:</b> <span id="cwd">~</span></span>
+              <button class="icon-btn" id="copyOutputBtn" title="نسخ الناتج">▣</button>
+              <button class="icon-btn" id="expandBtn" title="توسيع الطرفية">↗</button>
+            </div>
+          </header>
+          <div id="terminal" class="terminal" role="log" aria-live="polite">
+            <div class="terminal-banner"><span>LINUX LEARNING LAB</span><p>اكتب <code>help</code> لعرض المساعدة، أو اختر درسًا وابدأ.</p></div>
+          </div>
+          <form id="termForm" class="terminal-form">
+            <label class="terminal-prompt" for="terminalInput">student@linuxlab:<b id="promptCwd">~</b>$</label>
+            <input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="أدخل أمر Linux">
+            <button type="submit" aria-label="تشغيل الأمر">↵</button>
+          </form>
+        </section>
+      </main>
+    </div>
   </div>
+
+  <div class="overlay" id="overlay"></div>
   <script src="app.js"></script>
 </body>
 </html>
