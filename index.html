@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Linux Learning Lab — Command Options</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#">Linux<span>Lab</span></a><div class="topnote">A safe, interactive Linux command-line classroom</div><button id="themeBtn" class="quiet" aria-label="Toggle color theme">◐</button></header>
+  <div class="layout">
+    <aside class="sidebar"><div class="side-head">CURRICULUM <span id="lessonCount"></span></div><label class="search"><span>⌕</span><input id="search" placeholder="Find a command…" autocomplete="off"></label><nav id="commandNav" aria-label="Command lessons"></nav><div class="sidebar-foot">All practice runs in a virtual filesystem. No host commands or network requests are executed.</div></aside>
+    <main>
+      <section class="welcome" id="welcome"><div class="eyebrow">LINUX COMMAND LINE · BEGINNER TO INTERMEDIATE</div><h1>Learn the options<br><em>you’ll actually use.</em></h1><p>Explore practical, focused lessons for everyday Linux commands. Each lesson covers five useful options, combinations, expected output, and a hands-on challenge.</p><button id="startBtn" class="primary">Start learning <span>→</span></button><div class="stats"><div><b id="statCommands">0</b><span>command lessons</span></div><div><b>5</b><span>focused options per lesson</span></div><div><b>100%</b><span>safe simulated terminal</span></div></div></section>
+      <section class="lesson hidden" id="lesson"></section>
+      <section class="terminal-wrap"><div class="term-heading"><div><span class="live-dot"></span><b>Practice terminal</b><small>virtual environment</small></div><button id="resetBtn" class="quiet">Reset filesystem</button></div><div id="terminal" class="terminal" role="log" aria-live="polite"><div class="term-banner">Welcome to Linux Learning Lab. Try <code>help</code> or run the current lesson’s examples.</div></div><form id="termForm" class="term-input"><span class="prompt">student@linuxlab:<span id="cwd">~</span>$</span><input id="terminalInput" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="Type a command and press Enter"><button aria-label="Run command">↵</button></form><div class="term-hint">Tip: use ↑ / ↓ for command history. Commands operate on sample files only.</div></section>
+      <footer>Built for learning. Destructive and network-related commands are safely simulated.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
